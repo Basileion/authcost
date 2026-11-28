@@ -25,7 +25,7 @@ Embed: <iframe src="https://authcost.pages.dev/calculator/?embed=1&mau=50000&sso
 ### Amazon Cognito
 - id: cognito
 - source: https://aws.amazon.com/cognito/pricing/
-- checked: 2026-11-07
+- checked: 2026-11-28
 - unit: MAU
 - summary: Essentials (default) free 10k MAU then $0.015/MAU (direct/social). Lite free 10k then $0.0055 / $0.0046 bands. Plus $0.020/MAU no free tier. Federated SAML/OIDC: 50 free then $0.015/MAU.
 
@@ -46,14 +46,14 @@ Embed: <iframe src="https://authcost.pages.dev/calculator/?embed=1&mau=50000&sso
 ### Logto
 - id: logto
 - source: https://logto.io/pricing
-- checked: 2026-11-07
+- checked: 2026-11-28
 - unit: token + add-on
 - summary: Free: 50k MAU / 50k tokens. Pro from $24/mo: unlimited MAU, 50k tokens then $0.08 per 100 extra. Enterprise SSO add-on $48/connector. MFA add-on $48. Organizations add-on $48.
 
 ### Kinde
 - id: kinde
 - source: https://kinde.com/pricing/
-- checked: 2026-11-07
+- checked: 2026-11-28
 - unit: MAU
 - summary: Free $0 / Pro $25 / Plus $75 / Scale $250. Each includes 10,500 MAU; Pro overage $0.0175/MAU. Plus and Scale include unlimited enterprise SSO at no per-connection fee. Free/Pro include 1 SSO connection.
 
@@ -67,14 +67,14 @@ Embed: <iframe src="https://authcost.pages.dev/calculator/?embed=1&mau=50000&sso
 ### Firebase Auth / Identity Platform
 - id: firebase
 - source: https://cloud.google.com/identity-platform/pricing
-- checked: 2026-11-07
+- checked: 2026-11-28
 - unit: MAU
 - summary: No cost up to 50k MAU (email, phone, anonymous, social), then $0.0055/MAU to 100k, $0.0046 to 1M, $0.0032 to 10M, $0.0025 above. SAML/OIDC: 50 MAU free then $0.015/MAU. SMS (phone sign-in and MFA) billed per message by region (US $0.01); first 10 SMS a day not billed. Sources: cloud.google.com/identity-platform/pricing and firebase.google.com/pricing.
 
 ### Descope
 - id: descope
 - source: https://www.descope.com/pricing
-- checked: 2026-11-07
+- checked: 2026-11-28
 - unit: MAU + tenant
 - summary: Free Forever $0: 7,500 MAU, 10 tenants, 3 SSO connections, no overages. Pro starts at $249/mo billed annually: 10,000 MAU then $0.05/MAU, 35 tenants then $1, 5 SSO then $50/connection. Growth starts at $799/mo: 25,000 MAU then $0.05/MAU, 100 tenants, 10 SSO then $50, SCIM. Enterprise: contact sales.
 
@@ -226,7 +226,7 @@ Embed: <iframe src="https://authcost.pages.dev/calculator/?embed=1&mau=50000&sso
 - sso_extra_mo: null
 - scim: Not on the pricing page. No SCIM / Directory Sync on the Amazon Cognito pricing page (read 2026-10-31). (https://aws.amazon.com/cognito/pricing/, 2026-10-31)
 - status: verified
-- source: https://aws.amazon.com/cognito/pricing/ (2026-11-07)
+- source: https://aws.amazon.com/cognito/pricing/ (2026-11-28)
 - notes: Direct/social: 10k free, then $0.0055/MAU through 100k total, then $0.0046 (from official examples). Federated SAML/OIDC: 50 free then $0.015/MAU.
 
 ### Amazon Cognito Essentials
@@ -239,7 +239,7 @@ Embed: <iframe src="https://authcost.pages.dev/calculator/?embed=1&mau=50000&sso
 - sso_extra_mo: null
 - scim: Not on the pricing page. No SCIM / Directory Sync on the Amazon Cognito pricing page (read 2026-10-31). (https://aws.amazon.com/cognito/pricing/, 2026-10-31)
 - status: verified
-- source: https://aws.amazon.com/cognito/pricing/ (2026-11-07)
+- source: https://aws.amazon.com/cognito/pricing/ (2026-11-28)
 - notes: Default for new pools. Direct/social: 10k free then $0.015/MAU (official example). Federated SAML/OIDC: 50 free then $0.015/MAU. Passwordless/passkeys included.
 
 ### Amazon Cognito Plus
@@ -252,7 +252,7 @@ Embed: <iframe src="https://authcost.pages.dev/calculator/?embed=1&mau=50000&sso
 - sso_extra_mo: null
 - scim: Not on the pricing page. No SCIM / Directory Sync on the Amazon Cognito pricing page (read 2026-10-31). (https://aws.amazon.com/cognito/pricing/, 2026-10-31)
 - status: verified
-- source: https://aws.amazon.com/cognito/pricing/ (2026-11-07)
+- source: https://aws.amazon.com/cognito/pricing/ (2026-11-28)
 - notes: No free tier for Plus. $0.020/MAU direct/social (official example). Includes threat protection / adaptive auth.
 
 ### WorkOS AuthKit
@@ -294,7 +294,7 @@ Embed: <iframe src="https://authcost.pages.dev/calculator/?embed=1&mau=50000&sso
 - organizations: Cap: 0 organizations (not available) (https://logto.io/pricing, 2026-10-31)
 - scim: Not on the pricing page. No SCIM / Directory Sync on the Logto pricing page (read 2026-10-31). (https://logto.io/pricing, 2026-10-31)
 - status: verified
-- source: https://logto.io/pricing (2026-11-07)
+- source: https://logto.io/pricing (2026-11-28)
 - notes: 50k MAU / 50k tokens. No Enterprise SSO on Free.
 
 ### Logto Pro
@@ -308,7 +308,7 @@ Embed: <iframe src="https://authcost.pages.dev/calculator/?embed=1&mau=50000&sso
 - organizations: Organizations add-on $48/mo, unlimited organizations (https://logto.io/pricing, 2026-10-31)
 - scim: Not on the pricing page. No SCIM / Directory Sync on the Logto pricing page (read 2026-10-31). (https://logto.io/pricing, 2026-10-31)
 - status: verified
-- source: https://logto.io/pricing (2026-11-07)
+- source: https://logto.io/pricing (2026-11-28)
 - notes: From $24/mo. Unlimited MAU. 50k tokens then $0.08 per 100. Enterprise SSO $48/connector. MFA add-on $48. Organizations add-on $48. Token≠MAU; calculator uses base + SSO only unless tokens estimated.
 
 ### Kinde Free
@@ -322,7 +322,7 @@ Embed: <iframe src="https://authcost.pages.dev/calculator/?embed=1&mau=50000&sso
 - organizations: Cap: 5 MAOs (https://kinde.com/pricing/, 2026-10-31)
 - scim: Not offered on this plan. SCIM/directory sync: Not included. (https://kinde.com/pricing/, 2026-10-31)
 - status: verified
-- source: https://kinde.com/pricing/ (2026-11-07)
+- source: https://kinde.com/pricing/ (2026-11-28)
 - notes: 10,500 MAU. 1 enterprise SSO connection.
 
 ### Kinde Pro
@@ -336,7 +336,7 @@ Embed: <iframe src="https://authcost.pages.dev/calculator/?embed=1&mau=50000&sso
 - organizations: 50 MAOs included, then $0.50 each (https://kinde.com/pricing/, 2026-10-31)
 - scim: Not offered on this plan. SCIM/directory sync: Not included. (https://kinde.com/pricing/, 2026-10-31)
 - status: verified
-- source: https://kinde.com/pricing/ (2026-11-07)
+- source: https://kinde.com/pricing/ (2026-11-28)
 - notes: $25/mo + $0.0175 per MAU above 10,500. 1 SSO included. MAU free when you bill users through Kinde Billing.
 
 ### Kinde Plus
@@ -350,7 +350,7 @@ Embed: <iframe src="https://authcost.pages.dev/calculator/?embed=1&mau=50000&sso
 - organizations: 50 MAOs included, then $0.47 each (https://kinde.com/pricing/, 2026-10-31)
 - scim: Not offered on this plan. SCIM/directory sync: Not included. (https://kinde.com/pricing/, 2026-10-31)
 - status: verified
-- source: https://kinde.com/pricing/ (2026-11-07)
+- source: https://kinde.com/pricing/ (2026-11-28)
 - notes: $75/mo. Unlimited enterprise SSO at no per-connection fee. $0.0163/MAU above 10,500.
 
 ### Kinde Scale
@@ -364,7 +364,7 @@ Embed: <iframe src="https://authcost.pages.dev/calculator/?embed=1&mau=50000&sso
 - organizations: 50 MAOs included, then $0.43 each (https://kinde.com/pricing/, 2026-10-31)
 - scim: Coming soon (not priced). Plan card lists "SCIM (Coming soon)"; the comparison table marks SCIM/directory sync Included. Not priced until it ships. (https://kinde.com/pricing/, 2026-10-31)
 - status: verified
-- source: https://kinde.com/pricing/ (2026-11-07)
+- source: https://kinde.com/pricing/ (2026-11-28)
 - notes: $250/mo. Unlimited SSO. $0.0151/MAU above 10,500. SCIM coming soon per page.
 
 ### Supabase Auth Free (platform)
@@ -403,7 +403,7 @@ Embed: <iframe src="https://authcost.pages.dev/calculator/?embed=1&mau=50000&sso
 - sso_extra_mo: null
 - scim: Not on the pricing page. No SCIM / Directory Sync on the Identity Platform pricing page (read 2026-10-31). (https://cloud.google.com/identity-platform/pricing, 2026-10-31)
 - status: verified
-- source: https://cloud.google.com/identity-platform/pricing (2026-11-07)
+- source: https://cloud.google.com/identity-platform/pricing (2026-11-28)
 - notes: Tier 1 (email, phone, anonymous, social): 0–50k MAU free, then $0.0055 (50k–100k), $0.0046 (100k–1M), $0.0032 (1M–10M), $0.0025 (10M+). Tier 2 SAML/OIDC: 50 MAU free then $0.015/MAU. Phone auth and SMS MFA billed per SMS sent by region (US $0.01, first 10/day not billed). Firebase pricing page: no cost up to 50K MAUs with Identity Platform, then Google Cloud pricing.
 
 ### Descope Free Forever
@@ -417,7 +417,7 @@ Embed: <iframe src="https://authcost.pages.dev/calculator/?embed=1&mau=50000&sso
 - organizations: Cap: 10 active tenants (https://www.descope.com/pricing, 2026-10-31)
 - scim: Not offered on this plan. SCIM provisioning is listed under Growth ("Everything in Pro, plus"). (https://www.descope.com/pricing, 2026-10-31)
 - status: verified
-- source: https://www.descope.com/pricing (2026-11-07)
+- source: https://www.descope.com/pricing (2026-11-28)
 - notes: 7,500 MAU, 10 monthly active tenants, 3 SSO connections, 1 federated app (OIDC). No overages: upgrade required to exceed limits. MFA/step-up included.
 
 ### Descope Pro
@@ -431,7 +431,7 @@ Embed: <iframe src="https://authcost.pages.dev/calculator/?embed=1&mau=50000&sso
 - organizations: 35 active tenants included, then $1 each (https://www.descope.com/pricing, 2026-10-31)
 - scim: Not offered on this plan. SCIM provisioning is listed under Growth ("Everything in Pro, plus"). (https://www.descope.com/pricing, 2026-10-31)
 - status: verified
-- source: https://www.descope.com/pricing (2026-11-07)
+- source: https://www.descope.com/pricing (2026-11-28)
 - notes: Starts at $249/mo, billed annually. 10,000 MAU then $0.05/MAU. 35 monthly active tenants then $1/tenant. 5 SSO connections then $50 each. SCIM is a Growth feature.
 
 ### Descope Growth
@@ -445,7 +445,7 @@ Embed: <iframe src="https://authcost.pages.dev/calculator/?embed=1&mau=50000&sso
 - organizations: 100 active tenants included, then $1 each (https://www.descope.com/pricing, 2026-10-31)
 - scim: Included, no per-connection SCIM fee printed. SCIM provisioning included on Growth; no per-connection SCIM fee printed. (https://www.descope.com/pricing, 2026-10-31)
 - status: verified
-- source: https://www.descope.com/pricing (2026-11-07)
+- source: https://www.descope.com/pricing (2026-11-28)
 - notes: Starts at $799/mo. 25,000 MAU then $0.05/MAU. 100 monthly active tenants. 10 SSO connections then $50 each. SCIM provisioning, bot protection, 1M anonymous users.
 
 ### Scalekit Free
