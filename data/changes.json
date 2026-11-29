@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-11-29",
+    "observed": "2026-11-29",
+    "vendor": "SSOJet",
+    "vendor_id": "ssojet",
+    "kind": "promo",
+    "summary": "SSOJet\u2019s pricing page (ssojet.com/pricing/, read 2026-11-29) states: \u201cBlack Friday 2026: 20% off SSOJet with code BF2026 at checkout, through December 15, 2026.\u201d It does not say which plan, term, or connection fees the code applies to, or the price after the code. Monthly list rates are unchanged from our 2026-11-07 read: Business $79 / $72 / $65 / $55 / $47 per connection (2\u20134 / 5\u20139 / 10\u201324 / 25\u201349 / 50\u201399); annual about 25% less ($59 at 2\u20134); 100+ custom; Free $0 with no enterprise SSO or SCIM. Rankings still use those list prices and do not apply the code. No Black Friday or Cyber Monday price was on the Clerk, Auth0, WorkOS, or Descope pricing pages in a 2026-11-29 search of those pages; Scalekit and Authagonal were not re-read today.",
+    "source": "https://ssojet.com/pricing/"
+  },
+  {
     "date": "2026-11-07",
     "observed": "2026-11-07",
     "vendor": "AuthCost",

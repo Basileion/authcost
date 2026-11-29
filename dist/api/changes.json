@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-28T20:30:27.816Z",
+  "generated": "2026-11-29T21:25:20.160Z",
   "site": "https://authcost.pages.dev",
   "license": "CC-BY-4.0",
   "changes": [
@@ -11,6 +11,15 @@
       "kind": "fee-start",
       "summary": "Clerk Directory Sync connection billing starts 2027-01-01 (same ladder as SSO: 1 included on Pro/Business, then $75 / $60 bands). Announced on clerk.com/pricing.",
       "source": "https://clerk.com/pricing"
+    },
+    {
+      "date": "2026-11-29",
+      "observed": "2026-11-29",
+      "vendor": "SSOJet",
+      "vendor_id": "ssojet",
+      "kind": "promo",
+      "summary": "SSOJet’s pricing page (ssojet.com/pricing/, read 2026-11-29) states: “Black Friday 2026: 20% off SSOJet with code BF2026 at checkout, through December 15, 2026.” It does not say which plan, term, or connection fees the code applies to, or the price after the code. Monthly list rates are unchanged from our 2026-11-07 read: Business $79 / $72 / $65 / $55 / $47 per connection (2–4 / 5–9 / 10–24 / 25–49 / 50–99); annual about 25% less ($59 at 2–4); 100+ custom; Free $0 with no enterprise SSO or SCIM. Rankings still use those list prices and do not apply the code. No Black Friday or Cyber Monday price was on the Clerk, Auth0, WorkOS, or Descope pricing pages in a 2026-11-29 search of those pages; Scalekit and Authagonal were not re-read today.",
+      "source": "https://ssojet.com/pricing/"
     },
     {
       "date": "2026-11-07",
