@@ -1,0 +1,1 @@
+auth0.com/pricing.md re-read 2026-12-10 ~09:00 ET: byte-identical to pricing-2026-10-31.md (diff exit 0). No price changes.

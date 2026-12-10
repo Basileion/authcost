@@ -226,7 +226,7 @@
     "sso_extra_mo": null,
     "notes": "Up to 25,000 MAU (B2C and B2B identical). 1 Enterprise Connection, Self-Service SSO and inbound SCIM included. Above 25k MAU you need a paid MAU tier (Essentials/Professional) or Enterprise.",
     "source": "https://auth0.com/pricing.md",
-    "checked": "2026-11-28",
+    "checked": "2026-12-10",
     "status": "verified",
     "org_max": 5,
     "org_note": "5 Organizations (auth0.com/pricing.md).",
@@ -253,7 +253,7 @@
     "sso_extra_mo": null,
     "notes": "Published MAU tiers 500→50,000: $35 (500), $70 (1k), $175 (2.5k), $350 (5k), $525 (7.5k), $700 (10k), $1,400 (20k), $2,100 (30k), $2,800 (40k), $3,500 (50k)/mo. Billed at the next tier up; yearly = 11× monthly. Above 50k: Enterprise (contact sales). B2C Essentials lists no Enterprise Connections — use B2B for SSO.",
     "source": "https://auth0.com/pricing.md",
-    "checked": "2026-11-28",
+    "checked": "2026-12-10",
     "status": "verified",
     "price_tiers": [
       {
@@ -334,7 +334,7 @@
     "sso_extra_mo": null,
     "notes": "Published MAU tiers 500→20,000: $240 (500 and 1k), $545 (2.5k), $1,000 (5k), $1,200 (7.5k), $1,600 (10k), $3,200 (20k)/mo. 30k: contact us; 40k+ not available. Billed at the next tier up; yearly = 11× monthly. Custom DB connections, enhanced attack protection, 5,000 M2M tokens.",
     "source": "https://auth0.com/pricing.md",
-    "checked": "2026-11-28",
+    "checked": "2026-12-10",
     "status": "verified",
     "price_tiers": [
       {
@@ -441,7 +441,7 @@
     "tier_max_mau": 20000,
     "notes": "Published MAU tiers 500→20,000: $150 (500), $300 (1k), $700 (2.5k), $1,300 (5k), $1,725 (7.5k), $2,100 (10k), $3,800 (20k)/mo. 30k+: contact us. 3 Enterprise SSO connections included, then $100/mo each (max 30). Enterprise MFA add-on $100/mo. Unlimited Organizations. Billed at next tier up; yearly = 11× monthly.",
     "source": "https://auth0.com/pricing.md",
-    "checked": "2026-11-28",
+    "checked": "2026-12-10",
     "status": "verified",
     "org_unlimited": true,
     "org_note": "B2B Essentials: Unlimited Organizations (“subject to system limitations”).",
@@ -503,7 +503,7 @@
     "tier_max_mau": 10000,
     "notes": "Published MAU tiers 500→10,000: $800 (500 and 1k), $1,200 (2.5k), $1,500 (5k), $1,800 (7.5k), $2,400 (10k)/mo. 20k+: contact us. 5 Enterprise SSO connections included, then $100/mo each (max 30). Enterprise MFA included. Billed at next tier up; yearly = 11× monthly.",
     "source": "https://auth0.com/pricing.md",
-    "checked": "2026-11-28",
+    "checked": "2026-12-10",
     "status": "verified",
     "org_unlimited": true,
     "org_note": "B2B Professional: Unlimited Organizations (“subject to system limitations”).",

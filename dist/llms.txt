@@ -1,6 +1,6 @@
 # AuthCost
 
-> Auth and identity list prices (base + MAU/MRU + SSO), 34 plan rows, 34 verified, 13 vendors, checked 2026-11-28.
+> Auth and identity list prices (base + MAU/MRU + SSO), 34 plan rows, 34 verified, 13 vendors, checked 2026-12-10.
 
 ## Methodology
 Prices from each vendor's own pricing page only. Verified rows were read on the date shown. We never invent a price. Details: https://authcost.pages.dev/methodology
