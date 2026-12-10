@@ -397,7 +397,7 @@ page({file:'calculator/index.html',og:'calculator',ld:[ORG_LD,{'@context':'https
 <script>try{if(new URLSearchParams(location.search).get('embed')==='1')document.body.classList.add('embed')}catch(e){}</script>`});
 
 // ---- Shared MAU-tier helpers (search/GEO pages)
-const MAJOR=['clerk','auth0','cognito','workos','stytch','kinde','supabase','logto','firebase','descope'];
+const MAJOR=['clerk','auth0','cognito','workos','stytch','kinde','supabase','logto','firebase','descope','scalekit','ssojet','authagonal'];
 const MAU_TIERS=[10000,50000,100000];
 const cmpSlug=(x,y)=>MAJOR.indexOf(x)<MAJOR.indexOf(y)?`${x}-vs-${y}`:`${y}-vs-${x}`;
 const bestFor=(vid,mau,sso=0)=>rankScenario(mau,sso).find(z=>z.p.vendor_id===vid)||null;

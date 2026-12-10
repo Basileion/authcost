@@ -646,6 +646,9 @@ Open-source libraries (Better Auth MIT, Auth.js ISC; Auth.js is now part of Bett
 - Clerk vs Logto pricing: https://authcost.pages.dev/compare/clerk-vs-logto
 - Clerk vs Firebase Auth / Identity Platform pricing: https://authcost.pages.dev/compare/clerk-vs-firebase
 - Clerk vs Descope pricing: https://authcost.pages.dev/compare/clerk-vs-descope
+- Clerk vs Scalekit pricing: https://authcost.pages.dev/compare/clerk-vs-scalekit
+- Clerk vs SSOJet pricing: https://authcost.pages.dev/compare/clerk-vs-ssojet
+- Clerk vs Authagonal pricing: https://authcost.pages.dev/compare/clerk-vs-authagonal
 - Auth0 vs Amazon Cognito pricing: https://authcost.pages.dev/compare/auth0-vs-cognito
 - Auth0 vs WorkOS pricing: https://authcost.pages.dev/compare/auth0-vs-workos
 - Auth0 vs Stytch pricing: https://authcost.pages.dev/compare/auth0-vs-stytch
@@ -654,6 +657,9 @@ Open-source libraries (Better Auth MIT, Auth.js ISC; Auth.js is now part of Bett
 - Auth0 vs Logto pricing: https://authcost.pages.dev/compare/auth0-vs-logto
 - Auth0 vs Firebase Auth / Identity Platform pricing: https://authcost.pages.dev/compare/auth0-vs-firebase
 - Auth0 vs Descope pricing: https://authcost.pages.dev/compare/auth0-vs-descope
+- Auth0 vs Scalekit pricing: https://authcost.pages.dev/compare/auth0-vs-scalekit
+- Auth0 vs SSOJet pricing: https://authcost.pages.dev/compare/auth0-vs-ssojet
+- Auth0 vs Authagonal pricing: https://authcost.pages.dev/compare/auth0-vs-authagonal
 - Amazon Cognito vs WorkOS pricing: https://authcost.pages.dev/compare/cognito-vs-workos
 - Amazon Cognito vs Stytch pricing: https://authcost.pages.dev/compare/cognito-vs-stytch
 - Amazon Cognito vs Kinde pricing: https://authcost.pages.dev/compare/cognito-vs-kinde
@@ -661,27 +667,54 @@ Open-source libraries (Better Auth MIT, Auth.js ISC; Auth.js is now part of Bett
 - Amazon Cognito vs Logto pricing: https://authcost.pages.dev/compare/cognito-vs-logto
 - Amazon Cognito vs Firebase Auth / Identity Platform pricing: https://authcost.pages.dev/compare/cognito-vs-firebase
 - Amazon Cognito vs Descope pricing: https://authcost.pages.dev/compare/cognito-vs-descope
+- Amazon Cognito vs Scalekit pricing: https://authcost.pages.dev/compare/cognito-vs-scalekit
+- Amazon Cognito vs SSOJet pricing: https://authcost.pages.dev/compare/cognito-vs-ssojet
+- Amazon Cognito vs Authagonal pricing: https://authcost.pages.dev/compare/cognito-vs-authagonal
 - WorkOS vs Stytch pricing: https://authcost.pages.dev/compare/workos-vs-stytch
 - WorkOS vs Kinde pricing: https://authcost.pages.dev/compare/workos-vs-kinde
 - WorkOS vs Supabase Auth pricing: https://authcost.pages.dev/compare/workos-vs-supabase
 - WorkOS vs Logto pricing: https://authcost.pages.dev/compare/workos-vs-logto
 - WorkOS vs Firebase Auth / Identity Platform pricing: https://authcost.pages.dev/compare/workos-vs-firebase
 - WorkOS vs Descope pricing: https://authcost.pages.dev/compare/workos-vs-descope
+- WorkOS vs Scalekit pricing: https://authcost.pages.dev/compare/workos-vs-scalekit
+- WorkOS vs SSOJet pricing: https://authcost.pages.dev/compare/workos-vs-ssojet
+- WorkOS vs Authagonal pricing: https://authcost.pages.dev/compare/workos-vs-authagonal
 - Stytch vs Kinde pricing: https://authcost.pages.dev/compare/stytch-vs-kinde
 - Stytch vs Supabase Auth pricing: https://authcost.pages.dev/compare/stytch-vs-supabase
 - Stytch vs Logto pricing: https://authcost.pages.dev/compare/stytch-vs-logto
 - Stytch vs Firebase Auth / Identity Platform pricing: https://authcost.pages.dev/compare/stytch-vs-firebase
 - Stytch vs Descope pricing: https://authcost.pages.dev/compare/stytch-vs-descope
+- Stytch vs Scalekit pricing: https://authcost.pages.dev/compare/stytch-vs-scalekit
+- Stytch vs SSOJet pricing: https://authcost.pages.dev/compare/stytch-vs-ssojet
+- Stytch vs Authagonal pricing: https://authcost.pages.dev/compare/stytch-vs-authagonal
 - Kinde vs Supabase Auth pricing: https://authcost.pages.dev/compare/kinde-vs-supabase
 - Kinde vs Logto pricing: https://authcost.pages.dev/compare/kinde-vs-logto
 - Kinde vs Firebase Auth / Identity Platform pricing: https://authcost.pages.dev/compare/kinde-vs-firebase
 - Kinde vs Descope pricing: https://authcost.pages.dev/compare/kinde-vs-descope
+- Kinde vs Scalekit pricing: https://authcost.pages.dev/compare/kinde-vs-scalekit
+- Kinde vs SSOJet pricing: https://authcost.pages.dev/compare/kinde-vs-ssojet
+- Kinde vs Authagonal pricing: https://authcost.pages.dev/compare/kinde-vs-authagonal
 - Supabase Auth vs Logto pricing: https://authcost.pages.dev/compare/supabase-vs-logto
 - Supabase Auth vs Firebase Auth / Identity Platform pricing: https://authcost.pages.dev/compare/supabase-vs-firebase
 - Supabase Auth vs Descope pricing: https://authcost.pages.dev/compare/supabase-vs-descope
+- Supabase Auth vs Scalekit pricing: https://authcost.pages.dev/compare/supabase-vs-scalekit
+- Supabase Auth vs SSOJet pricing: https://authcost.pages.dev/compare/supabase-vs-ssojet
+- Supabase Auth vs Authagonal pricing: https://authcost.pages.dev/compare/supabase-vs-authagonal
 - Logto vs Firebase Auth / Identity Platform pricing: https://authcost.pages.dev/compare/logto-vs-firebase
 - Logto vs Descope pricing: https://authcost.pages.dev/compare/logto-vs-descope
+- Logto vs Scalekit pricing: https://authcost.pages.dev/compare/logto-vs-scalekit
+- Logto vs SSOJet pricing: https://authcost.pages.dev/compare/logto-vs-ssojet
+- Logto vs Authagonal pricing: https://authcost.pages.dev/compare/logto-vs-authagonal
 - Firebase Auth / Identity Platform vs Descope pricing: https://authcost.pages.dev/compare/firebase-vs-descope
+- Firebase Auth / Identity Platform vs Scalekit pricing: https://authcost.pages.dev/compare/firebase-vs-scalekit
+- Firebase Auth / Identity Platform vs SSOJet pricing: https://authcost.pages.dev/compare/firebase-vs-ssojet
+- Firebase Auth / Identity Platform vs Authagonal pricing: https://authcost.pages.dev/compare/firebase-vs-authagonal
+- Descope vs Scalekit pricing: https://authcost.pages.dev/compare/descope-vs-scalekit
+- Descope vs SSOJet pricing: https://authcost.pages.dev/compare/descope-vs-ssojet
+- Descope vs Authagonal pricing: https://authcost.pages.dev/compare/descope-vs-authagonal
+- Scalekit vs SSOJet pricing: https://authcost.pages.dev/compare/scalekit-vs-ssojet
+- Scalekit vs Authagonal pricing: https://authcost.pages.dev/compare/scalekit-vs-authagonal
+- SSOJet vs Authagonal pricing: https://authcost.pages.dev/compare/ssojet-vs-authagonal
 
 ## Changes
 - 2027-01-01 Clerk (fee-start): Clerk Directory Sync connection billing starts 2027-01-01 (same ladder as SSO: 1 included on Pro/Business, then $75 / $60 bands). Announced on clerk.com/pricing. [https://clerk.com/pricing]
