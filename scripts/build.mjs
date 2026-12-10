@@ -397,6 +397,7 @@ page({file:'calculator/index.html',og:'calculator',ld:[ORG_LD,{'@context':'https
 <script>try{if(new URLSearchParams(location.search).get('embed')==='1')document.body.classList.add('embed')}catch(e){}</script>`});
 
 // ---- Shared MAU-tier helpers (search/GEO pages)
+const NEW_CMP=['scalekit','ssojet','authagonal']; // reverse-order slugs for these were linked before pair pages existed (Google logged 404s); _redirects sends them to the canonical slug
 const MAJOR=['clerk','auth0','cognito','workos','stytch','kinde','supabase','logto','firebase','descope','scalekit','ssojet','authagonal'];
 const MAU_TIERS=[10000,50000,100000];
 const cmpSlug=(x,y)=>MAJOR.indexOf(x)<MAJOR.indexOf(y)?`${x}-vs-${y}`:`${y}-vs-${x}`;
@@ -1048,7 +1049,7 @@ W('api/estimate-meta.json',JSON.stringify({scenarios:SCENARIOS,lastChecked,nVer}
 for(const f of ['style.css','app.js'])W('assets/'+f,fs.readFileSync(R('src/'+f)));
 if(fs.existsSync(R('assets')))fs.cpSync(R('assets'),path.join(D,'assets'),{recursive:true});
 
-W('_redirects','/calculator.html /calculator/ 301\n');
+W('_redirects','/calculator.html /calculator/ 301\n'+pairs.filter(([a,b])=>!NEW_CMP.includes(a.id)||NEW_CMP.includes(b.id)||true).filter(([a,b])=>NEW_CMP.includes(a.id)||NEW_CMP.includes(b.id)).map(([a,b])=>`/compare/${b.id}-vs-${a.id} /compare/${a.id}-vs-${b.id} 301\n`).join(''));
 // Guard (RT-20261031-02): internal links must use clean URLs (Cloudflare Pages 308s /x.html -> /x and /dir -> /dir/).
 {const bad=[];const walk=d=>{for(const f of fs.readdirSync(d)){const p=path.join(d,f);if(fs.statSync(p).isDirectory())walk(p);else if(/\.(html|txt|xml|js|json|webmanifest)$/.test(f)){const s=fs.readFileSync(p,'utf8');const re=/(?:href=["']|src=["']|\(|["'`]|https?:\/\/authcost\.pages\.dev|localhost:4190)\/[^"'`\s)<>]*\.html\b/g;let x;while((x=re.exec(s)))bad.push(path.relative(D,p)+': '+x[0]);for(const dir of ['calculator','compare','guides','vendors','alternatives']){const r2=new RegExp('(?:href="|'+SITE.replace(/[.\/]/g,'\\$&')+')/'+dir+'(?=["\\s)#?])','g');let y;while((y=r2.exec(s)))bad.push(path.relative(D,p)+': '+y[0]+' (missing trailing slash)')}}}};walk(D);if(bad.length){console.error('Internal .html / redirecting links found ('+bad.length+'):\n'+bad.slice(0,30).join('\n'));process.exit(1)}}
 // Guards RT-20261031-57/59/60. Never disable: fix the cause.
