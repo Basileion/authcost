@@ -1232,3 +1232,39 @@ W('_redirects','/calculator.html /calculator/ 301\n'+pairs.filter(([a,b])=>!NEW_
  if(bad.length){console.error(`JSON-LD guard: ${bad.length} problem(s):\n`+bad.slice(0,30).join('\n'));process.exit(1)}
  console.log(`JSON-LD guard: ${n} blocks parse in ${files.length} pages; vendor Product/Offer prices match plans.json; FAQ questions visible`)}
 console.log(`built ${urls.length} pages (${sm.length} in sitemap) → dist/ (${plans.length} plans, ${nVer} verified, ${vendors.length} vendors)`);
+
+// ---- CTR pass 2026-12-14: search-snippet titles/descriptions for the top-impression pages + answer boxes (figures already on each page; no URL/content removal)
+{
+const CTR={
+ 'vendors/auth0.html':['Auth0 pricing 2026: free to 25,000 MAU, paid from $35/mo','Auth0 pricing 2026: free up to 25,000 MAU. Paid from $35/mo (B2C) or $150/mo (B2B); at 10,000 MAU $700/mo B2C or $2,100/mo B2B. Enterprise: contact sales.'],
+ 'vendors/clerk.html':['Clerk pricing 2026: free to 50k users, Pro from $25/mo','Clerk pricing 2026: Hobby is $0 up to 50,000 MRU. Pro is $25/mo with 50k MRU and 1 SSO; Business $300/mo. At 100k users Pro is $1,025/mo.'],
+ 'vendors/firebase.html':['Firebase Auth pricing 2026: Identity Platform free to 50k','Firebase Authentication pricing: with Identity Platform, no cost up to 50k MAU, then $0.0055/MAU to 100k. SAML/OIDC: 50 MAU free, then $0.015/MAU.'],
+ 'vendors/cognito.html':['Cognito pricing 2026: Amazon Cognito free to 10k MAU','Amazon Cognito pricing 2026: Lite and Essentials free to 10k MAU. At 50k users Lite $220/mo, Essentials $600/mo; at 100k Lite $495/mo. Plus $0.020/MAU.'],
+ 'calculator/index.html':['SSO pricing calculator 2026: auth cost by MAU and SSO','SSO pricing compared: rank verified auth plans by monthly cost for your MAU, SSO connections, SCIM and MFA, from published list prices.'],
+ 'compare/clerk-vs-kinde.html':['Kinde vs Clerk pricing 2026: $0 vs $125 with 1 SSO','Kinde vs Clerk: both $0 at 10k users without SSO. With 1 SSO at 10k, Kinde $0/mo, Clerk $125/mo. At 50k users with 5 SSO: Clerk $425 vs Kinde $718.85.'],
+ 'compare/clerk-vs-stytch.html':['Clerk vs Stytch pricing 2026: $0 vs $125 with 1 SSO','Clerk vs Stytch: both $0 at 10k users without SSO. With 1 SSO at 10k, Stytch $0/mo, Clerk $125/mo. Stytch B2B includes 10k MAU and 5 SSO/SCIM connections.'],
+ 'vendors/workos.html':['WorkOS pricing 2026: free to 1M MAU, SSO $125/connection','WorkOS pricing 2026: AuthKit is free to 1M MAU. SSO and Directory Sync cost $125 per connection (1\u201315), then $100, $80 and $65 at higher volumes.'],
+ 'changes.html':['Auth price-change log 2026: dated vendor pricing changes','Dated, sourced auth and identity pricing changes: Clerk Directory Sync billing from 2027-01-01, SSOJet\u2019s 20% code through Dec 15, 2026, and vendors added.'],
+ 'compare/clerk-vs-workos.html':['Clerk vs WorkOS pricing 2026: $125 tie with 1 SSO','Clerk vs WorkOS: both $0 up to 50k users without SSO, and both $125/mo at 10k users with 1 SSO. At 50k users with 5 SSO, Clerk $425 vs WorkOS $625.'],
+ 'compare/clerk-vs-logto.html':['Clerk vs Logto pricing 2026: $120 vs $125 with 1 SSO','Clerk vs Logto: both $0 at 10k and 50k users without SSO. With 1 SSO at 10k, Logto $120/mo, Clerk $125/mo. At 100k users with 10 SSO: $552 vs $1,800.'],
+};
+const ANS={
+ 'vendors/clerk.html':['Clerk pricing \u00b7 short answer','Clerk Hobby is free up to 50,000 MRU per app. Pro is $25/mo ($20/mo billed annually) with 50k MRU, 1 SSO and 1 Directory Sync; Business is $300/mo. At 100k users, Pro is $1,025/mo. Source: clerk.com/pricing, checked 2026-11-28.'],
+ 'vendors/firebase.html':['Firebase Auth pricing \u00b7 short answer','Firebase Authentication with Identity Platform has no cost up to 50,000 MAU (email, phone, anonymous, social), then $0.0055/MAU to 100k. SAML/OIDC: 50 MAU free, then $0.015/MAU. At 100k users that is $275/mo. Sources: cloud.google.com/identity-platform/pricing and firebase.google.com/pricing, checked 2026-11-28.'],
+ 'vendors/cognito.html':['Amazon Cognito pricing \u00b7 short answer','Amazon Cognito Lite and Essentials are free up to 10,000 MAU; Plus is $0.020/MAU with no free tier. At 50,000 users Lite is $220/mo and Essentials $600/mo; at 100,000 users Lite is $495/mo. Source: aws.amazon.com/cognito/pricing/, checked 2026-11-28.'],
+ 'vendors/workos.html':['WorkOS pricing \u00b7 short answer','WorkOS AuthKit is free up to 1M MAU, then $2,500/mo per additional 1M. SSO and Directory Sync are each $125 per connection (1\u201315), $100 (16\u201330), $80 (31\u201350) and $65 (51\u2013100). Source: workos.com/pricing, checked 2026-11-28.'],
+ 'calculator/index.html':['SSO pricing \u00b7 how this calculator prices it','Enter your monthly users and SSO connections to rank verified auth plans by monthly cost, including SSO, SCIM and MFA fees. Amazon Cognito, Supabase Auth and Firebase Auth / Identity Platform bill SAML/OIDC per SSO user, not per connection (first 50 free, then $0.015 per SSO user a month). Prices are published list prices, as of 2026-12-10.'],
+};
+const bad=[];
+for(const [f,[t,d]] of Object.entries(CTR)){
+ if(t.length>60)bad.push(f+': title '+t.length); if(d.length>155)bad.push(f+': desc '+d.length);
+ const p=path.join(D,f);let h=fs.readFileSync(p,'utf8');
+ const oldT=(h.match(/<title>([^<]*)<\/title>/)||[])[1], oldD=(h.match(/<meta name="description" content="([^"]*)"/)||[])[1];
+ if(!oldT||!oldD){bad.push(f+': title/desc not found');continue}
+ h=h.replace('<title>'+oldT+'</title>','<title>'+esc(t)+'</title>').split('content="'+oldT+'"').join('content="'+esc(t)+'"').split('content="'+oldD+'"').join('content="'+esc(d)+'"');
+ if(ANS[f]){const [e,a]=ANS[f];const box='</section>\n<div class="verdict" data-ctr-answer><div class="eyebrow">'+esc(e)+'</div><p>'+esc(a)+'</p></div>';const i=h.indexOf('</section>');if(i<0)bad.push(f+': no hero');else h=h.slice(0,i)+box+h.slice(i+'</section>'.length);}
+ fs.writeFileSync(p,h);
+}
+if(bad.length){console.error('CTR pass: '+bad.join('; '));process.exit(1)}
+console.log('CTR pass: '+Object.keys(CTR).length+' titles/descriptions, '+Object.keys(ANS).length+' answer boxes');
+}
