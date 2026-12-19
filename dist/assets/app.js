@@ -320,3 +320,53 @@ if(shOut){
   ids.forEach(i=>$('#'+i)?.addEventListener('input',renderSH));
   renderSH();
 }
+
+// GB-29: interactive MAU slider + presets, per-vendor ranking and top copy button (/calculator/).
+// Reuses the existing #c-mau input, estimate() ranking and shareUrl(); no new prices are computed here.
+{
+  const rng=$('#c-mau-range'), val=$('#ic-mau-val'), presets=$$('.ic-preset'), vList=$('#ic-v-list'), vSub=$('#ic-v-sub'), icCopy=$('#ic-copy'), icSh=$('#ic-sh');
+  const fmt=n=>Number(n).toLocaleString('en-US');
+  const syncMauUI=()=>{
+    if(!cMau) return;
+    const m=Math.max(0,+cMau.value||0);
+    if(rng && document.activeElement!==rng) rng.value=String(Math.min(250000,m));
+    if(rng){ rng.setAttribute('aria-valuetext',fmt(m)+' monthly users'); }
+    if(val) val.textContent=fmt(m);
+    presets.forEach(b=>b.setAttribute('aria-pressed', String(+b.dataset.mau===m)));
+  };
+  const renderVendors=()=>{
+    if(!vList||!rank||!calcPlans) return;
+    const {mau,sso,fed,mfa,vo,org,mpo,scim}=calcParams();
+    const best=new Map(); let planCount=0;
+    for(const p of calcPlans){
+      if(vo && p.status!=='verified') continue;
+      const e=estimate(p,mau,sso,{federated_mau:fed,mfa,orgs:org,org_members:mpo,scim});
+      if(!e||e.total==null) continue;
+      planCount++;
+      const cur=best.get(p.vendor_id);
+      if(!cur||e.total<cur.e.total-1e-9) best.set(p.vendor_id,{p,e});
+    }
+    const rows=[...best.values()].sort((a,b)=>a.e.total-b.e.total||a.p.vendor.localeCompare(b.p.vendor));
+    if(!rows.length){ vList.innerHTML='<li class="note">No verified plan can price this scenario. Try fewer users or fewer SSO connections.</li>'; return; }
+    const max=Math.max(...rows.map(x=>x.e.total),0.01);
+    const pos=x=>1+rows.filter(y=>y.e.total<x.e.total-1e-9).length;
+    const tie=x=>rows.filter(y=>Math.abs(y.e.total-x.e.total)<1e-9).length>1;
+    vList.innerHTML=rows.map(x=>{
+      const w=x.e.total<=0?0:Math.max(2,Math.round(x.e.total/max*100));
+      const rk=pos(x)+(tie(x)?'=':'');
+      return `<li class="ic-v-row${pos(x)===1?' top':''}"><span class="ic-v-rank" aria-label="Rank ${pos(x)}${tie(x)?' (tie)':''}">${rk}</span><span class="ic-v-name"><a href="/vendors/${x.p.vendor_id}">${x.p.vendor}</a><small>${x.p.plan}</small></span><span class="ic-v-bar" aria-hidden="true"><i style="width:${w}%"></i></span><span class="ic-v-cost"><b>${usd(x.e.total)}</b><small>/mo · ${yr(x.e.total)}/yr</small></span></li>`;
+    }).join('');
+    if(vSub) vSub.textContent=`${rows.length} vendor${rows.length===1?'':'s'} (${planCount} priceable plan${planCount===1?'':'s'}) at ${fmt(mau)} monthly users${sso>0?`, ${sso} SSO connection${sso===1?'':'s'}`:''}${mfa?', MFA required':''}. Cheapest priceable plan per vendor, from published list prices. Bars are relative to the dearest vendor shown.`;
+  };
+  if(rank&&cMau){
+    rng?.addEventListener('input',()=>{ cMau.value=rng.value; cMau.dataset.touched='1'; renderCalc().then(()=>{syncMauUI();renderVendors();}); if(val) val.textContent=fmt(+rng.value||0); });
+    presets.forEach(b=>b.addEventListener('click',()=>{ cMau.value=b.dataset.mau; cMau.dataset.touched='1'; renderCalc().then(()=>{syncMauUI();renderVendors();}); }));
+    [cMau,cSso,cFed,cScim,cOrg,cMpo].forEach(el=>el&&el.addEventListener('input',()=>{syncMauUI();renderVendors();}));
+    [cMfa,cVo].forEach(el=>el&&el.addEventListener('change',()=>{syncMauUI();renderVendors();}));
+    icCopy?.addEventListener('click',async()=>{ const t=shareUrl().toString(); try{ await navigator.clipboard.writeText(t); if(icSh) icSh.textContent='Shareable link copied'; }catch(e){ if(icSh) icSh.textContent=t; } window.grow?.track('cta_click',{cta:'calculator_share'}); });
+    // initial pass after renderCalc() has hydrated inputs from the URL
+    const init=()=>{ syncMauUI(); renderVendors(); };
+    if(calcPlans) init(); else loadPlans().then(p=>{ if(!calcPlans) calcPlans=p; init(); });
+    window.addEventListener('pageshow',init);
+  }
+}
