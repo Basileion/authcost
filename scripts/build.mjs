@@ -1273,7 +1273,7 @@ console.log('CTR pass: '+Object.keys(CTR).length+' titles/descriptions, '+Object
 // /compare/clerk-vs-firebase and /compare/clerk-vs-descope, plus homepage links. Every figure is computed with estimate() from plans.json (verified rows only).
 {
 const pid2=id=>{const p=plans.find(x=>x.id===id);if(!p||p.status!=='verified')throw new Error('AC-CMP: plan '+id+' missing or unverified');return p};
-const f0=v=>v===0?'$0':usd(v);
+const f0=v=>v===0?'$0':'$'+Number(v.toFixed(2)).toLocaleString('en-US');
 const k=n=>n.toLocaleString('en-US');
 const brk=(p,m)=>{const e=estimate(p,m,0);if(!e||e.total==null)return null;const inc=p.included_users;const extra=Math.max(0,m-inc);
   let how=`base ${f0(e.base)}`;
@@ -1341,4 +1341,57 @@ for(const [f,c] of Object.entries(PAGES)){
  else{h=h.replace(re,'$1\n<p class="note" data-popular-comparisons><b>Popular comparisons:</b> <a href="/compare/clerk-vs-firebase">Clerk vs Firebase Auth pricing at 10k, 50k and 100k MAU</a> · <a href="/compare/clerk-vs-descope">Clerk vs Descope pricing at 10k, 50k and 100k MAU</a> · <a href="/compare/">all head-to-heads</a>.</p>');fs.writeFileSync(p,h)}}
 if(bad2.length){console.error('AC-CMP: '+bad2.join('; '));process.exit(1)}
 console.log('AC-CMP: 2 compare pages upgraded, homepage popular-comparison links added');
+}
+
+// ---- GB-27 (ACT-20261219-AC-COGNITO, 2026-12-19): /vendors/cognito buyer-intent title + description, Lite vs Essentials vs Plus 10k/50k/100k MAU breakout with pricing math,
+// hidden billing gotchas, comparison links and a labeled sponsor inquiry. Every MAU figure is computed with estimate() from plans.json (verified rows only).
+// AWS pricing re-read 2026-12-19 on aws.amazon.com/cognito/pricing/ (incl. the page's US East (N. Virginia) price feed): unchanged vs plans.json.
+{
+const bad3=[];
+const pid3=id=>{const p=plans.find(x=>x.id===id);if(!p||p.status!=='verified')throw new Error('AC-COGNITO: plan '+id+' missing or unverified');return p};
+const L=pid3('cognito-lite'),E=pid3('cognito-essentials'),PL=pid3('cognito-plus');
+const f0=v=>v===0?'$0':'$'+Number(v.toFixed(2)).toLocaleString('en-US');
+const k=n=>n.toLocaleString('en-US');
+const tot=(p,m)=>{const e=estimate(p,m,0);if(!e||e.total==null){bad3.push(p.id+' no estimate at '+m);return null}return e.total};
+const rate=v=>'$'+v.toFixed(4).replace(/0$/,'');
+const how=(p,m)=>{const inc=p.included_users||0;const extra=Math.max(0,m-inc);
+  if(p.overage_bands){let s=[],rem=extra,cur=inc;for(const b of p.overage_bands){if(rem<=0)break;const cap=b.to==null?Infinity:b.to;const take=Math.min(rem,Math.max(0,cap-cur));if(take>0)s.push(k(take)+' × '+rate(b.rate));rem-=take;cur+=take}
+    return extra>0?k(inc)+' free, then '+s.join(' + '):'within the '+k(inc)+' free MAU'}
+  if(extra<=0)return 'within the '+k(inc)+' free MAU';
+  return inc>0?k(inc)+' free, then '+k(extra)+' × '+rate(p.overage_per_user):k(m)+' × '+rate(p.overage_per_user)+' (no free tier)'};
+const M=[10000,50000,100000];
+const tiers=[['Lite',L],['Essentials',E],['Plus',PL]];
+// cross-check computed totals against the figures verified by hand from the AWS pricing rules
+const EXP={Lite:[0,220,495],Essentials:[0,600,1350],Plus:[200,1000,2000]};
+for(const [n,p] of tiers)M.forEach((m,i)=>{const t=tot(p,m);if(t==null||Math.abs(t-EXP[n][i])>1e-9)bad3.push(n+' at '+m+': computed '+t+' != expected '+EXP[n][i])});
+const cell=(p,m)=>'<td class="n">'+f0(tot(p,m))+'</td><td class="src">'+esc(how(p,m))+'</td>';
+const breakout='<h2 id="mau-breakout">AWS Cognito monthly cost: Lite vs Essentials vs Plus at 10k, 50k and 100k MAU</h2>\n'
++'<div class="tbl"><table><thead><tr><th>Monthly active users</th>'+tiers.map(([n])=>'<th class="n">'+n+'</th><th>'+n+': how it is priced</th>').join('')+'</tr></thead><tbody>'+M.map(m=>'<tr><td>'+k(m)+' MAU</td>'+tiers.map(([,p])=>cell(p,m)).join('')+'</tr>').join('')+'</tbody></table></div>\n'
++'<p class="note">Monthly USD list price for users who sign in directly or through a social identity provider, no SAML/OIDC federation, no add-ons, US East (N. Virginia) rates. Lite: first '+k(L.included_users)+' MAU free, then '+rate(L.overage_bands[0].rate)+'/MAU from 10,001 to 100,000 and '+rate(L.overage_bands[1].rate)+'/MAU from 100,001 to 1,000,000. Essentials: first '+k(E.included_users)+' MAU free, then '+rate(E.overage_per_user)+'/MAU. Plus: '+rate(PL.overage_per_user)+'/MAU from the first MAU. Rules from <a href="'+L.source+'" rel="noopener">aws.amazon.com/cognito/pricing</a> (checked '+L.checked+'); re-read 2026-12-19 with no price changes. '+meth+'.</p>';
+const gotchas='<h2 id="gotchas">Hidden Cognito billing gotchas</h2><ul>\n'
++'<li><b>New user pools default to Essentials, not Lite.</b> AWS: “Essentials will be the default tier for new users pools.” Above '+k(E.included_users)+' MAU, Essentials is '+rate(E.overage_per_user)+'/MAU vs Lite at '+rate(L.overage_bands[0].rate)+'/MAU, so at 50k MAU Essentials is '+f0(tot(E,50000))+'/mo vs Lite '+f0(tot(L,50000))+'/mo, and at 100k MAU '+usd(tot(E,100000))+'/mo vs '+f0(tot(L,100000))+'/mo. Pools can switch tiers anytime.</li>\n'
++'<li><b>Essentials gates passwordless and email MFA.</b> The AWS tier comparison lists Managed Login customization with the visual editor, MFA with email one-time codes, passwordless sign-in with one-time codes, passkeys, and refresh token rotation on Essentials and Plus but not Lite. Authenticator-app and SMS MFA are on all three tiers.</li>\n'
++'<li><b>Plus has no free tier.</b> Threat protection (risk-based adaptive authentication, compromised credentials detection, threat-log export) is Plus-only, and Plus bills '+rate(PL.overage_per_user)+'/MAU from the first MAU: '+f0(tot(PL,10000))+'/mo at 10k MAU where Lite and Essentials are $0.</li>\n'
++'<li><b>Older accounts can keep a 50,000-MAU Lite free tier.</b> AWS: existing user pools created on or before 10:00am Pacific Time, November 22, 2024 “will continue having a free tier of first 50,000 MAUs”, and eligible existing accounts can create new Lite pools counted against that 50,000-MAU free tier. Newer pools get the 10,000-MAU free tier.</li>\n'
++'<li><b>SAML/OIDC federation is priced separately.</b> Users who sign in through SAML 2.0 or OIDC federation get '+k(L.federated_free)+' MAU free, then '+rate(L.federated_per_mau)+' per federated MAU, “regardless of your user pool pricing tier”, so enterprise SSO users do not use the 10,000-MAU direct/social free tier.</li>\n'
++'<li><b>SMS costs are billed separately.</b> AWS: “Separate pricing applies for sending SMS messages for Multi-Factor Authentication (MFA), user registration, password recovery, and phone number verification. Amazon Cognito uses Amazon Simple Notification Service (SNS) to send SMS messages.” Verification emails go through Amazon SES, also billed separately.</li>\n'
++'<li><b>Machine-to-machine tokens are an add-on with no free tier.</b> M2M authorization (OAuth client credentials) is an add-on on Lite, Essentials and Plus, charged per successful token response: $2.25 per 1,000 token requests for the first 250,000 a month, $1.50 per 1,000 from 250,001 to 5,000,000, $1.125 per 1,000 above that (AWS example: 5,000 token requests = $11.25/mo). AWS: “There is no free tier for token requests when Cognito is used for the machine-to-machine use case.”</li>\n'
++'<li><b>Multi-Region replication is a per-MAU add-on.</b> It adds $0.0045/MAU on Essentials and $0.006/MAU on Plus (it is not offered on Lite in the AWS tier comparison), counted once per user across regions.</li>\n'
++'</ul>';
+const links=[['compare/auth0-vs-cognito','Auth0 vs Cognito pricing'],['compare/clerk-vs-cognito','Clerk vs Cognito pricing'],['compare/cognito-vs-firebase','Cognito vs Firebase Auth pricing'],['compare/cognito-vs-workos','Cognito vs WorkOS pricing'],['alternatives/cognito','cheaper Amazon Cognito alternatives'],['guides/cognito-essentials-vs-plus','Cognito Essentials vs Plus cost'],['calculator/','price your exact MAU + SSO']];
+for(const [s] of links){const f=s.endsWith('/')?s+'index.html':s+'.html';if(!fs.existsSync(path.join(D,f)))bad3.push('link target missing: /'+s)}
+const rel='<h2 id="cognito-comparisons">Compare Amazon Cognito with other auth vendors</h2><p class="note" data-cognito-comparisons>'+links.map(([s,t])=>'<a href="/'+s+'">'+esc(t)+'</a>').join(' · ')+'</p>';
+const sponsor='<section class="panel" data-sponsor-cta aria-label="Sponsor inquiry"><div class="eyebrow">Sponsor · labeled, never affects rankings</div><p style="margin:.3em 0"><b>Vendor or partner?</b> Sponsor this Amazon Cognito pricing page or ask about a labeled listing: <a href="mailto:basileion.ops@gmail.com?subject='+encodeURIComponent('AuthCost sponsor inquiry: Amazon Cognito pricing')+'">email basileion.ops@gmail.com</a> · <a href="/sponsor">sponsorship details</a>. Sponsors never change the data or the cost ranking.</p></section>';
+const title='AWS Cognito pricing 2026: Lite vs Essentials vs Plus cost';
+const desc='AWS Cognito pricing 2026 at 10k / 50k / 100k MAU: Lite '+f0(tot(L,1e4))+' / '+f0(tot(L,5e4))+' / '+f0(tot(L,1e5))+', Essentials '+f0(tot(E,1e4))+' / '+f0(tot(E,5e4))+' / '+usd(tot(E,1e5))+', Plus '+f0(tot(PL,1e4))+' / '+usd(tot(PL,5e4))+' / '+usd(tot(PL,1e5))+' per mo.';
+if(title.length>60)bad3.push('title '+title.length); if(desc.length>160)bad3.push('desc '+desc.length);
+{const p=path.join(D,'vendors/cognito.html');let h=fs.readFileSync(p,'utf8');
+ const oldT=(h.match(/<title>([^<]*)<\/title>/)||[])[1], oldD=(h.match(/<meta name="description" content="([^"]*)"/)||[])[1];
+ if(!oldT||!oldD)bad3.push('title/desc not found');
+ else h=h.replace('<title>'+oldT+'</title>','<title>'+esc(title)+'</title>').split('content="'+oldT+'"').join('content="'+esc(title)+'"').split('content="'+oldD+'"').join('content="'+esc(desc)+'"');
+ const a=h.indexOf('<h2 id="scim">');if(a<0)bad3.push('scim anchor missing');
+ else h=h.slice(0,a)+breakout+'\n'+gotchas+'\n'+rel+'\n'+sponsor+'\n'+h.slice(a);
+ fs.writeFileSync(p,h);}
+if(bad3.length){console.error('AC-COGNITO: '+bad3.join('; '));process.exit(1)}
+console.log('AC-COGNITO: /vendors/cognito upgraded | title('+title.length+'): '+title+' | desc('+desc.length+'): '+desc);
 }
