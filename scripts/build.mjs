@@ -1268,3 +1268,77 @@ for(const [f,[t,d]] of Object.entries(CTR)){
 if(bad.length){console.error('CTR pass: '+bad.join('; '));process.exit(1)}
 console.log('CTR pass: '+Object.keys(CTR).length+' titles/descriptions, '+Object.keys(ANS).length+' answer boxes');
 }
+
+// ---- Cycle 05 (ACT-20261219-AC-CMP, 2026-12-19): buyer-intent titles, 10k/50k/100k MAU breakout, migration & billing gotchas and a labeled sponsor inquiry on
+// /compare/clerk-vs-firebase and /compare/clerk-vs-descope, plus homepage links. Every figure is computed with estimate() from plans.json (verified rows only).
+{
+const pid2=id=>{const p=plans.find(x=>x.id===id);if(!p||p.status!=='verified')throw new Error('AC-CMP: plan '+id+' missing or unverified');return p};
+const f0=v=>v===0?'$0':usd(v);
+const k=n=>n.toLocaleString('en-US');
+const brk=(p,m)=>{const e=estimate(p,m,0);if(!e||e.total==null)return null;const inc=p.included_users;const extra=Math.max(0,m-inc);
+  let how=`base ${f0(e.base)}`;
+  if(extra>0){how+=` + ${k(extra)} over ${k(inc)} ${p.user_unit} × ${usd(p.overage_bands?p.overage_bands[0].rate:p.overage_per_user)} = ${usd(e.users)}`;if(e.users>0&&p.overage_bands&&p.overage_bands.length>1&&m>p.overage_bands[0].to)how+=' (band rates)'}
+  else how+=` (${k(inc)} ${p.user_unit} included)`;
+  if(Math.abs(e.base+e.users-e.total)>1e-9)how+=` (total ${f0(e.total)} includes other fees)`;
+  return {e,how,plan:p.plan}};
+const bestPlan=(vid,m)=>{const z=bestFor(vid,m);return z?z:null};
+const annualNote=p=>p.base_mo_annual!=null?` (${usd(p.base_mo_annual)}/mo billed annually)`:(/billed annually/i.test(p.notes||'')?' (billed annually)':'');
+function breakout(aId,bId){
+  const A=P[aId],B=P[bId];
+  const cell=(vid,m)=>{const z=bestPlan(vid,m);if(!z)return '<td class="n">—</td><td class="src">No verified plan fits</td>';const b=brk(z.p,m);return `<td class="n">${f0(z.e.total)}<br><span class="src">${esc(z.p.plan)}</span></td><td class="src">${esc(b.how)}${esc(z.p.base_mo>0?annualNote(z.p):'')}</td>`};
+  return `<h2 id="mau-breakout">Monthly cost breakout at 10k, 50k and 100k MAU (no SSO)</h2>
+<div class="tbl"><table><thead><tr><th>Monthly users</th><th class="n">${esc(A.name)}</th><th>${esc(A.name)}: how it is priced</th><th class="n">${esc(B.name)}</th><th>${esc(B.name)}: how it is priced</th></tr></thead><tbody>${MAU_TIERS.map(m=>`<tr><td>${k(m)} ${m===MAU_TIERS[0]?'MAU':'MAU'}</td>${cell(aId,m)}${cell(bId,m)}</tr>`).join('')}</tbody></table></div>
+<p class="note">Cheapest verified plan per vendor that fits that user count, monthly USD list price, no enterprise SSO. “Users” means ${esc(A.billing_unit)} for ${esc(A.name)} and ${esc(B.id==='descope'?'MAU':B.billing_unit)} for ${esc(B.name)}. Rules from <a href="${A.source}" rel="noopener">${esc(A.source.replace(/^https?:\/\//,''))}</a> (checked ${A.checked}) and <a href="${B.source}" rel="noopener">${esc(B.source.replace(/^https?:\/\//,''))}</a> (checked ${B.checked}); re-read 2026-12-19 with no price changes. ${meth}.</p>`}
+const sponsorCta=pair=>`<section class="panel" data-sponsor-cta aria-label="Sponsor inquiry"><div class="eyebrow">Sponsor · labeled, never affects rankings</div><p style="margin:.3em 0"><b>Vendor or partner?</b> Sponsor this ${esc(pair)} comparison or ask about a labeled listing: <a href="mailto:basileion.ops@gmail.com?subject=${encodeURIComponent('AuthCost sponsor inquiry: '+pair)}">email basileion.ops@gmail.com</a> · <a href="/sponsor">sponsorship details</a>. Sponsors never change the data or the cost ranking.</p></section>`;
+const ch=P.clerk, fb=P.firebase, ds=P.descope;
+const CH=pid2('clerk-hobby'),CP=pid2('clerk-pro'),FBP=pid2('firebase-identity-platform'),DF=pid2('descope-free'),DP=pid2('descope-pro'),DG=pid2('descope-growth');
+const t=(p,m)=>{const e=estimate(p,m,0);return e&&e.total!=null?f0(e.total):'—'};
+const M=[10000,50000,100000];
+// Firebase page
+const fbGotchas=`<h2 id="gotchas">Migration and billing gotchas: Clerk vs Firebase Auth</h2><ul>
+<li><b>Different user units.</b> Clerk bills Monthly Retained Users: a user counts only if they return at least 24 hours after signing up, so Clerk’s MRU is never higher than your MAU. Firebase Identity Platform bills MAU.</li>
+<li><b>MFA decides Clerk’s free tier.</b> Clerk lists MFA as not included on Hobby and included on Pro (${usd(CP.base_mo)}/mo, ${usd(CP.base_mo_annual)}/mo billed annually). If you need MFA, Clerk at 10k and 50k users is Pro at ${t(CP,10000)}/mo and ${t(CP,50000)}/mo, not $0. Firebase SMS MFA is billed per SMS sent by region (US ${usd(FBP.sms_per_message_us)}), and the first ten SMS per day are not billed.</li>
+<li><b>Firebase’s free 50k needs Identity Platform.</b> firebase.google.com/pricing lists no cost up to 50K MAUs with Identity Platform; above that, Google Cloud Identity Platform rates apply (${usd(FBP.overage_bands[0].rate)}/MAU from 50k to 100k).</li>
+<li><b>SSO is billed differently.</b> Clerk Pro includes ${CP.sso_included} SSO connection, then ${usd(CP.sso_extra_mo)}/mo each (2–15). Firebase bills SAML/OIDC per SSO user: ${FBP.federated_free} MAU free, then ${usd(FBP.federated_per_mau)} per SSO user a month, so the Firebase SSO bill depends on how many enterprise users sign in. This comparison ${esc(ORG_SHORT)}.</li>
+<li><b>SCIM.</b> ${esc(FBP.scim_note)} Clerk counts Directory Sync separately from SSO (1 included per app, then ${usd(CP.scim_extra_mo)}/mo each for 2–15); billing for Directory Sync connections starts January 1, 2027.</li>
+</ul>`;
+const dsGotchas=`<h2 id="gotchas">Migration and billing gotchas: Clerk vs Descope</h2><ul>
+<li><b>Descope’s free tier ends at ${k(DF.included_users)} MAU.</b> Free Forever includes ${k(DF.included_users)} MAU with no overages (upgrade required to exceed limits), so at 10k users Descope is Pro at ${t(DP,10000)}/mo. Clerk Hobby stays $0 up to ${k(CH.included_users)} MRU.</li>
+<li><b>Descope tier jumps.</b> Pro starts at ${usd(DP.base_mo)}/mo with ${k(DP.included_users)} MAU, then ${usd(DP.overage_per_user)}/MAU; Growth starts at ${usd(DG.base_mo)}/mo with ${k(DG.included_users)} MAU, then ${usd(DG.overage_per_user)}/MAU. At 50k and 100k users the cheapest Descope plan is Growth (${t(DG,50000)}/mo at 50k vs Pro at ${t(DP,50000)}/mo). Both paid plans say “Billed annually” on descope.com/pricing.</li>
+<li><b>Different user units.</b> Clerk bills Monthly Retained Users (counted only if the user returns at least 24 hours after signing up); Descope bills MAU.</li>
+<li><b>MFA.</b> Clerk lists MFA as not included on Hobby and included on Pro, so with MFA Clerk at 10k and 50k users is Pro at ${t(CP,10000)}/mo and ${t(CP,50000)}/mo. Descope lists MFA / step-up authentication on Free Forever.</li>
+<li><b>SSO connections.</b> Clerk Pro includes ${CP.sso_included} SSO connection, then ${usd(CP.sso_extra_mo)}/mo each (2–15). Descope Free Forever includes ${DF.sso_included}, Pro ${DP.sso_included} then ${usd(DP.sso_extra_mo)} each, Growth ${DG.sso_included} then ${usd(DG.sso_extra_mo)} each. This comparison ${esc(ORG_SHORT)}.</li>
+<li><b>SCIM.</b> Descope lists SCIM provisioning under Growth ("Everything in Pro, plus"); no per-connection SCIM fee is printed. Clerk Directory Sync billing starts January 1, 2027.</li>
+</ul>`;
+const PAGES={
+ 'compare/clerk-vs-firebase.html':{
+  title:'Clerk vs Firebase pricing 2026: 10k, 50k, 100k MAU cost',
+  desc:`Clerk vs Firebase Auth pricing 2026 at 10k, 50k and 100k MAU: Clerk ${t(CH,10000)} / ${t(CH,50000)} / ${usd(bestFor('clerk',100000).e.total)}, Firebase ${t(FBP,10000)} / ${t(FBP,50000)} / ${usd(bestFor('firebase',100000).e.total)} per month. Sourced.`,
+  body:breakout('clerk','firebase')+'\n'+fbGotchas+'\n'+sponsorCta('Clerk vs Firebase Auth')},
+ 'compare/clerk-vs-descope.html':{
+  title:'Clerk vs Descope pricing 2026: 10k, 50k, 100k MAU cost',
+  desc:`Clerk vs Descope pricing 2026 at 10k, 50k and 100k MAU: Clerk ${t(CH,10000)} / ${t(CH,50000)} / ${usd(bestFor('clerk',100000).e.total)}, Descope ${usd(bestFor('descope',10000).e.total)} / ${usd(bestFor('descope',50000).e.total)} / ${usd(bestFor('descope',100000).e.total)} per month. Sourced.`,
+  body:breakout('clerk','descope')+'\n'+dsGotchas+'\n'+sponsorCta('Clerk vs Descope')},
+};
+const bad2=[];
+for(const [f,c] of Object.entries(PAGES)){
+ if(c.title.length>60)bad2.push(f+': title '+c.title.length); if(c.desc.length>155)bad2.push(f+': desc '+c.desc.length);
+ const p=path.join(D,f);let h=fs.readFileSync(p,'utf8');
+ const oldT=(h.match(/<title>([^<]*)<\/title>/)||[])[1], oldD=(h.match(/<meta name="description" content="([^"]*)"/)||[])[1];
+ if(!oldT||!oldD){bad2.push(f+': title/desc not found');continue}
+ h=h.replace('<title>'+oldT+'</title>','<title>'+esc(c.title)+'</title>').split('content="'+oldT+'"').join('content="'+esc(c.title)+'"').split('content="'+oldD+'"').join('content="'+esc(c.desc)+'"');
+ const anchor='<h2>With enterprise SSO</h2>';
+ const i=h.indexOf(anchor); if(i<0){bad2.push(f+': anchor missing');continue}
+ // insert after the SSO table block: before the vendor panels
+ const j=h.indexOf('<div class="grid2">',i); if(j<0){bad2.push(f+': grid2 missing');continue}
+ h=h.slice(0,j)+c.body+'\n'+h.slice(j);
+ fs.writeFileSync(p,h);
+}
+// Homepage: popular comparisons links, right after the existing Most-searched line
+{const p=path.join(D,'index.html');let h=fs.readFileSync(p,'utf8');
+ const re=/(<p class="note" data-a0-home-link>[\s\S]*?<\/p>)/;
+ if(!re.test(h))bad2.push('index.html: Most-searched line not found');
+ else{h=h.replace(re,'$1\n<p class="note" data-popular-comparisons><b>Popular comparisons:</b> <a href="/compare/clerk-vs-firebase">Clerk vs Firebase Auth pricing at 10k, 50k and 100k MAU</a> · <a href="/compare/clerk-vs-descope">Clerk vs Descope pricing at 10k, 50k and 100k MAU</a> · <a href="/compare/">all head-to-heads</a>.</p>');fs.writeFileSync(p,h)}}
+if(bad2.length){console.error('AC-CMP: '+bad2.join('; '));process.exit(1)}
+console.log('AC-CMP: 2 compare pages upgraded, homepage popular-comparison links added');
+}
